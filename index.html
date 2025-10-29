@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>માતાવાડી રેસીડેન્સી - સસ્તું અને પ્રીમિયમ હાઉસિંગ</title>
+  <style>
+    body {
+      font-family: "Noto Sans Gujarati", sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      color: #222;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background:
+        linear-gradient(to bottom, rgba(135, 206, 250, 0.6) 0%, rgba(0, 0, 0, 0.55) 95%),
+        url('image1.png') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: white;
+      padding: 40px 60px;
+      position: relative;
+      overflow: hidden;
+      animation: zoomIn 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomIn {
+      from { background-size: 100%; }
+      to { background-size: 110%; }
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 80%, rgba(255,255,255,0.15), rgba(0,0,0,0.6));
+      z-index: 0;
+    }
+
+    .header-left,
+    .header-right {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Left side (Address + QR) */
+    .header-left {
+      max-width: 45%;
+      text-align: left;
+      line-height: 1.8;
+      font-size: 1.1em;
+    }
+
+    .header-left .qr {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-left a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .header-left img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      background: white;
+      padding: 8px;
+      transition: transform 0.3s;
+    }
+
+    .header-left img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Right side (Title + tagline) */
+    .header-right {
+      max-width: 45%;
+      text-align: right;
+    }
+
+    .header-right h1 {
+      font-size: 3em;
+      font-weight: 700;
+      margin: 0 0 10px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.6), 0 0 12px rgba(255,255,255,0.3);
+    }
+
+    .header-right p {
+      font-size: 1.4em;
+      margin: 0;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)),
+        url('image2.png') center/cover no-repeat;
+      text-align: center;
+      padding: 25px;
+      font-size: 1.1em;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    nav span {
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      max-width: 1000px;
+      margin: 70px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 25px;
+      text-align: center;
+    }
+
+    .section h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .section img {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: linear-gradient(to top, #222, #333);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 1.1em;
+      position: relative;
+    }
+
+    footer .address {
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    footer .qr {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      background: white;
+      padding: 8px;
+      transition: transform 0.3s;
+    }
+
+    footer img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ---------- MOBILE RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        height: auto;
+        padding: 40px 20px;
+      }
+
+      .header-left, .header-right {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .header-left img, footer img {
+        width: 60px;
+        height: 60px;
+      }
+
+      .header-right h1 {
+        font-size: 2em;
+      }
+
+      .header-right p {
+        font-size: 1em;
+      }
+
+      iframe {
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      📍 સરનામું: 88VC+JP4, ઘનશ્યામ નગર, સાવરકુંડલા, ગુજરાત 364515<br>
+      📞 સંપર્ક: કેતનભાઈ - 9427747468 / મનસુખભાઈ - 9879535794
+      <div class="qr">
+        <a href="https://maps.app.goo.gl/ZJCxZPmm2erb6oyS9?g_st=aw" target="_blank">
+          <img src="map.svg" alt="Google Maps QR">
+        </a>
+        <span>Google Maps પર સ્થાન જોવા માટે સ્કેન કરો</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <h1>માતાવાડી રેસીડેન્સી</h1>
+      <p>તમારા સપનાનું ઘર — સસ્તું અને પ્રીમિયમ</p>
+    </div>
+  </header>
+
+  <nav>
+    <span>🏠 હોમ | 📍 સ્થાન | 🏗️ પ્રોજેક્ટ વિગત | 📞 સંપર્ક</span>
+  </nav>
+
+  <main>
+    <div class="section">
+      <h2>Matavadi</h2>
+      <img src="image1.png" alt="Matavadi Residency Image 1">
+    </div>
+
+    <div class="section">
+      <h2>Total Houses</h2>
+      <img src="image2.png" alt="Matavadi Residency Image 2">
+    </div>
+
+    <div class="section">
+      <h2>360° Street View</h2>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!4v0!6m8!1m7!1sCIHM0ogKEICAgID3zqLSUw!2m2!1d21.3440101!2d71.3218414!3f90!4f0!5f0.7820865974627469"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <!-- <div class="section">
+      <h2>Google Maps Video View</h2>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!4v0!6m8!1m7!1sCIHM0ogKEICAgID3zqLSUw!2m2!1d21.3440101!2d71.3218414!3f90!4f0!5f0.7820865974627469"
+        allowfullscreen
+        loading="lazy">
+      </iframe> -->
+    </div>
+  </main>
+
+  <footer>
+    <div class="address">
+      📍 સરનામું: 88VC+JP4, ઘનશ્યામ નગર, સાવરકુંડલા, ગુજરાત 364515<br>
+      📞 સંપર્ક: કેતનભાઈ - 9427747468 / મનસુખભાઈ - 9879535794
+    </div>
+    <div class="qr">
+      <a href="https://maps.app.goo.gl/ZJCxZPmm2erb6oyS9?g_st=aw" target="_blank">
+        <img src="map.svg" alt="QR Code for Google Map">
+      </a>
+      <span>Google Maps પર સ્થાન જોવા માટે સ્કેન કરો</span>
+    </div>
+  </footer>
+
+</body>
+</html>
