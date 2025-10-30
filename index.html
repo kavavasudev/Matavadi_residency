@@ -17,6 +17,7 @@
       background:
         linear-gradient(to bottom, rgba(135, 206, 250, 0.6) 0%, rgba(0, 0, 0, 0.55) 95%),
         url('image1.png') center/cover no-repeat;
+      background-size: cover;
       height: 80vh;
       display: flex;
       justify-content: space-between;
@@ -25,7 +26,7 @@
       padding: 40px 60px;
       position: relative;
       overflow: hidden;
-      animation: zoomIn 15s ease-in-out infinite alternate;
+      flex-wrap: wrap;
     }
 
     @keyframes zoomIn {
@@ -47,12 +48,8 @@
       z-index: 2;
     }
 
-    /* Left side (Address + QR) */
     .header-left {
-      max-width: 45%;
       text-align: left;
-      line-height: 1.8;
-      font-size: 1.1em;
     }
 
     .header-left .qr {
@@ -81,10 +78,11 @@
       transform: scale(1.05);
     }
 
-    /* Right side (Title + tagline) */
     .header-right {
-      max-width: 45%;
+      max-width: 60%;
       text-align: right;
+      line-height: 1.8;
+      font-size: 1.1em;
     }
 
     .header-right h1 {
@@ -95,8 +93,8 @@
     }
 
     .header-right p {
-      font-size: 1.4em;
-      margin: 0;
+      font-size: 1.3em;
+      margin: 5px 0;
       text-shadow: 0 3px 8px rgba(0,0,0,0.6);
     }
 
@@ -112,6 +110,7 @@
       font-weight: bold;
       letter-spacing: 1px;
       position: relative;
+      transition: background-image 1s ease-in-out;
     }
 
     nav span {
@@ -136,7 +135,7 @@
       margin-bottom: 20px;
     }
 
-    .section img {
+    .section img, video {
       width: 100%;
       max-width: 900px;
       border-radius: 12px;
@@ -229,9 +228,8 @@
 <body>
 
   <header>
+    <!-- Left: QR only -->
     <div class="header-left">
-      📍 સરનામું: 88VC+JP4, ઘનશ્યામ નગર, સાવરકુંડલા, ગુજરાત 364515<br>
-      📞 સંપર્ક: કેતનભાઈ - 9427747468 / મનસુખભાઈ - 9879535794
       <div class="qr">
         <a href="https://maps.app.goo.gl/ZJCxZPmm2erb6oyS9?g_st=aw" target="_blank">
           <img src="map.svg" alt="Google Maps QR">
@@ -240,20 +238,26 @@
       </div>
     </div>
 
+    <!-- Right: All text content -->
     <div class="header-right">
       <h1>માતાવાડી રેસીડેન્સી</h1>
       <p>તમારા સપનાનું ઘર — સસ્તું અને પ્રીમિયમ</p>
+      <p>
+        📍 સરનામું: 88VC+JP4, ઘનશ્યામ નગર, સાવરકુંડલા, ગુજરાત 364515<br>
+        📞 સંપર્ક: કેતનભાઈ - 9427747468 / કરસનભાઈ - 9427244008 / ભરતભાઈ - 9426938014 / બાવચંદભાઈ - 9824225297<br>
+        📦 બુકિંગ માટે: મનસુખભાઈ - 9879535794 / રાહુલભાઈ - 9909797475
+      </p>
     </div>
   </header>
 
-  <nav>
-    <span>🏠 હોમ | 📍 સ્થાન | 🏗️ પ્રોજેક્ટ વિગત | 📞 સંપર્ક</span>
-  </nav>
-
   <main>
     <div class="section">
-      <h2>Matavadi</h2>
-      <img src="image1.png" alt="Matavadi Residency Image 1">
+      <h2>🏡 ઘરનો વિહંગાવલોકન (House Tour)</h2>
+      <img src="house1.jpg" alt="Matavadi House Front View">
+      <video controls poster="house1.jpg">
+        <source src="housetour.mp4" type="video/mp4">
+        તમારું બ્રાઉઝર વિડીયો સપોર્ટ કરતું નથી.
+      </video>
     </div>
 
     <div class="section">
@@ -261,6 +265,8 @@
       <img src="image2.png" alt="Matavadi Residency Image 2">
     </div>
 
+    <!-- Optional Google Street View -->
+    <!--
     <div class="section">
       <h2>360° Street View</h2>
       <iframe 
@@ -269,29 +275,25 @@
         loading="lazy">
       </iframe>
     </div>
-
-    <!-- <div class="section">
-      <h2>Google Maps Video View</h2>
-      <iframe 
-        src="https://www.google.com/maps/embed?pb=!4v0!6m8!1m7!1sCIHM0ogKEICAgID3zqLSUw!2m2!1d21.3440101!2d71.3218414!3f90!4f0!5f0.7820865974627469"
-        allowfullscreen
-        loading="lazy">
-      </iframe> -->
-    </div>
+    -->
   </main>
 
-  <footer>
-    <div class="address">
-      📍 સરનામું: 88VC+JP4, ઘનશ્યામ નગર, સાવરકુંડલા, ગુજરાત 364515<br>
-      📞 સંપર્ક: કેતનભાઈ - 9427747468 / મનસુખભાઈ - 9879535794
-    </div>
-    <div class="qr">
-      <a href="https://maps.app.goo.gl/ZJCxZPmm2erb6oyS9?g_st=aw" target="_blank">
-        <img src="map.svg" alt="QR Code for Google Map">
-      </a>
-      <span>Google Maps પર સ્થાન જોવા માટે સ્કેન કરો</span>
-    </div>
-  </footer>
+  
+
+  <script>
+    // Automatic Nav Background Slideshow
+    const nav = document.querySelector("nav");
+    if (nav) {
+      const images = ["image2.png", "house1.jpg", "house2.jpg", "house3.jpg"];
+      let index = 0;
+      setInterval(() => {
+        index = (index + 1) % images.length;
+        nav.style.backgroundImage = `
+          linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+          url('${images[index]}')`;
+      }, 5000);
+    }
+  </script>
 
 </body>
 </html>
